@@ -9,6 +9,11 @@ app = FastAPI()
 async def startup_event():
     await init_indexes()   # creates the index when app starts
 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to LLUMO Assignment Using Fast Api. Please write /docs after you current url for Api test"}
+
+
 # include employee routes
 app.include_router(employee_router, prefix="/employees", tags=["Employees"])
 # include auth routes
